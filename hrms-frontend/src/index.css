@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+:root {
+  --hn-navy: #1B263B;
+  --hn-slate: #415A77;
+  --hn-accent: #778DA9;
+  --hn-light: #E0E1DD;
+  --hn-white: #FFFFFF;
+  --hn-text: #111111;
+  --hn-text-muted: #333333;
+  --hn-text-subtle: #555555;
+  --hn-border: rgba(27, 38, 59, 0.15);
+  --hn-surface: #F4F5F7;
+  --hn-font-heading: 'Playfair Display', Georgia, serif;
+  --hn-font-body: 'Inter', system-ui, sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: var(--hn-font-body);
+  background: var(--hn-white);
+  color: var(--hn-text);
+}
+
+.glass {
+  background: #ffffff;
+  border: 1px solid rgba(27, 38, 59, 0.12);
+  box-shadow: 0 2px 12px rgba(27, 38, 59, 0.06);
+  color: var(--hn-text);
+}
+
+/* Dashboard main area — force readable black text */
+.dashboard-content {
+  background: #ffffff;
+  color: #111111;
+}
+
+.dashboard-content h1,
+.dashboard-content h2,
+.dashboard-content h3,
+.dashboard-content h4,
+.dashboard-content p,
+.dashboard-content li,
+.dashboard-content td,
+.dashboard-content th,
+.dashboard-content span,
+.dashboard-content label,
+.dashboard-content div {
+  color: inherit;
+}
+
+.dashboard-content .glass,
+.dashboard-content table,
+.dashboard-content .hn-card {
+  color: #111111;
+}
+
+.dashboard-content input,
+.dashboard-content select,
+.dashboard-content textarea {
+  color: #111111 !important;
+  background: #ffffff !important;
+  border-color: rgba(27, 38, 59, 0.2) !important;
+}
+
+.dashboard-content input::placeholder,
+.dashboard-content textarea::placeholder {
+  color: #666666 !important;
+}
+
+/* Override legacy light-on-light inline styles inside dashboard */
+.dashboard-content [style*="f0f0ff"],
+.dashboard-content [style*="240,240,255"] {
+  color: #111111 !important;
+}
+
+/* Global readable text on light surfaces */
+main, .dashboard-content, .glass, .hn-card, table, td, th, p, li, label, h1, h2, h3, h4, span {
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Public/auth pages — black text on white */
+.bg-white, .min-h-screen.bg-white {
+  color: #111111;
+}
+
+.bg-white input,
+.bg-white select,
+.bg-white textarea {
+  color: #111111;
+}
+
+/* Public navbar links — visible hover on white header */
+.public-nav-link {
+  color: #334155;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+.public-nav-link:hover {
+  color: #111111;
+}
+.public-nav-link-muted {
+  color: #64748b;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.public-nav-link-muted:hover {
+  color: #111111;
+}
+
+/* ── Dark theme (dashboard & app surfaces) ── */
+[data-theme="dark"] body {
+  background: #141b26;
+  color: #e8eaed;
+}
+
+[data-theme="dark"] .glass {
+  background: #243447;
+  border-color: rgba(255, 255, 255, 0.1);
+  color: #e8eaed;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .dashboard-content {
+  background: #1a2332;
+  color: #e8eaed;
+}
+
+[data-theme="dark"] .dashboard-content h1,
+[data-theme="dark"] .dashboard-content h2,
+[data-theme="dark"] .dashboard-content h3,
+[data-theme="dark"] .dashboard-content h4,
+[data-theme="dark"] .dashboard-content p,
+[data-theme="dark"] .dashboard-content li,
+[data-theme="dark"] .dashboard-content td,
+[data-theme="dark"] .dashboard-content th,
+[data-theme="dark"] .dashboard-content span,
+[data-theme="dark"] .dashboard-content label {
+  color: inherit;
+}
+
+[data-theme="dark"] .dashboard-content input,
+[data-theme="dark"] .dashboard-content select,
+[data-theme="dark"] .dashboard-content textarea {
+  color: #e8eaed !important;
+  background: #243447 !important;
+  border-color: rgba(255, 255, 255, 0.15) !important;
+}
+
+[data-theme="dark"] .dashboard-content input::placeholder,
+[data-theme="dark"] .dashboard-content textarea::placeholder {
+  color: #9aa3b2 !important;
+}
+
+[data-theme="dark"] .public-nav-link {
+  color: #c5cad3;
+}
+[data-theme="dark"] .public-nav-link:hover,
+[data-theme="dark"] .public-nav-link-muted:hover {
+  color: #ffffff;
+}
+[data-theme="dark"] .public-nav-link-muted {
+  color: #9aa3b2;
+}
+
+/* Recharts — ensure axis & legend text visible */
+.recharts-cartesian-axis-tick-value,
+.recharts-polar-angle-axis-tick-value {
+  font-weight: 600;
+}
+[data-theme="dark"] .recharts-cartesian-axis-tick-value,
+[data-theme="dark"] .recharts-polar-angle-axis-tick-value {
+  fill: #e8eaed !important;
+}
+[data-theme="light"] .recharts-cartesian-axis-tick-value,
+[data-theme="light"] .recharts-polar-angle-axis-tick-value {
+  fill: #222222 !important;
+}
